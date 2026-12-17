@@ -4,6 +4,8 @@ A person has asked you to set up weather skills in their project. Weather skills
 
 This page covers installing the skills and checking the install. How to work with them comes from the weather-skills sources themselves, linked in step 3; read those rather than relying on a summary here. Keep changes inside this project, and ask the person before you touch anything outside it. Two writes outside the project are expected and need no extra permission: uv caches environments under its cache directory (`~/.cache/uv`), and skillkit records installs in `~/.skillkit/lock.json`.
 
+If any command on this page fails, setup has failed: stop there, show the person the command and the error exactly, do not speculate about why, and do not work around it (for example with skillkit's `--force` or `--no-scan`).
+
 ## 1. Get the skills
 
 All skills run through [uv](https://docs.astral.sh/uv/). Check that `uv` is installed. If it is missing, point the person to the uv install page rather than installing it system-wide yourself.
@@ -36,7 +38,7 @@ uvx --from git+https://github.com/weather-skills/weather-skills-catalog weather-
 uvx --from git+https://github.com/weather-skills/weather-skills-catalog weather-skills plot --help
 ```
 
-The first must print one `N/W/S/E` bounding box for Kenya, about `5.43/33.91/-4.70/41.91`. The other two must print usage text. If any of them fails, setup has failed: show the person the command and the error exactly, do not speculate about why, and do not work around it.
+The first must print one `N/W/S/E` bounding box for Kenya, about `5.43/33.91/-4.70/41.91`. The other two must print usage text. If any of them fails, setup has failed.
 
 ## 3. Learn how to use them
 
