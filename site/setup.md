@@ -48,6 +48,12 @@ Fetch and read these now. They are maintained alongside the skills, so they are 
 - **Data contract** (read when you inspect, combine, or explain outputs):
   - https://raw.githubusercontent.com/weather-skills/weather-skills-core/main/docs/weather-skill-authoring/references/STANDARD_DATASET.md — the standard dataset every data skill reads and writes: dimension names, dataset types, and the provenance attribute.
   - https://raw.githubusercontent.com/weather-skills/weather-skills-core/main/docs/weather-skill-authoring/references/UNITS.md — the units contract: standard units, rates, and totals.
+- **Source repositories** (read when you need to see how a skill works or where to report a problem):
+  - `weather-skills/weather-skills-catalog` — the published skills, under `skills/<provider>/`.
+  - `weather-skills/weather-skills-core` — the shared library and the data contract.
+  - `weather-skills/weather-skills` — transforms.
+  - `rhiza-research/weather-skills-fetchers` — fetchers.
+  - `weather-skills/weather-skills-plotting` — the `plot` skill.
 
 Ask the person whether to add a line to this project's agent instructions file (`CLAUDE.md`, `AGENTS.md`, or your tool's equivalent) saying to read a skill's `SKILL.md` before first calling it and pointing at the data contract above, so later sessions pick them up.
 
