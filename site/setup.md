@@ -4,8 +4,6 @@ A person has asked you to set up weather skills in their project. Weather skills
 
 This page covers installing the skills and checking the install. How to work with them comes from the weather-skills sources themselves, linked in step 3; read those rather than relying on a summary here. Keep changes inside this project, and ask the person before you touch anything outside it. Two writes outside the project are expected and need no extra permission: uv caches environments under its cache directory (`~/.cache/uv`), and skillkit records installs in `~/.skillkit/lock.json`.
 
-If any command on this page fails, setup has failed: stop there, show the person the command and the error exactly, do not speculate about why, and do not work around it (for example with skillkit's `--force` or `--no-scan`).
-
 ## 1. Get the skills
 
 All skills run through [uv](https://docs.astral.sh/uv/). Check that `uv` is installed. If it is missing, point the person to the uv install page rather than installing it system-wide yourself.
@@ -19,6 +17,8 @@ npx skillkit install weather-skills/weather-skills-catalog --all --yes
 ```
 
 skillkit detects your agent and prints where it put the skills, for example `.claude/skills/<skill>/` for Claude Code. Note that path for your report. Add `--list` to see what is available first, or `--skill=<name>` to add only some.
+
+skillkit stops the whole install when one skill fails its security scan. If that happens, install the rest by name: run the install again with `--skills=<name>,<name>,...`, naming every skill from `--list` except the one that failed, and repeat if another fails. Do not use `--no-scan` or `--force` to get a failed skill in. Tell the person which skills were left out and each scan error, and suggest reporting them at the issues link below.
 
 **Your agent cannot load skills.** Call them through the command-line runner, which needs no install:
 
@@ -38,7 +38,7 @@ uvx --from git+https://github.com/weather-skills/weather-skills-catalog weather-
 uvx --from git+https://github.com/weather-skills/weather-skills-catalog weather-skills plot --help
 ```
 
-The first must print one `N/W/S/E` bounding box for Kenya, about `5.43/33.91/-4.70/41.91`. The other two must print usage text. If any of them fails, setup has failed.
+The first must print one `N/W/S/E` bounding box for Kenya, about `5.43/33.91/-4.70/41.91`. The other two must print usage text. If any of them fails, setup has failed: show the person the command and the error exactly, do not speculate about why, and do not work around it.
 
 ## 3. Learn how to use them
 
